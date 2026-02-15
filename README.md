@@ -89,29 +89,29 @@ npm install
 npm run dev
 ```
 
-The frontend runs on $http://localhost:5173$ (Vite default). The API runs on $http://localhost:3001$.
+The frontend runs on $http://localhost:5173$ (Vite default). The API runs on $http://localhost:5000$.
 
 ## Environment Variables
 Create backend .env at backend/.env:
 
 ```
-MONGO_URI=mongodb://localhost:27017/task_manager
+MONGO_URI=mongodb://localhost:27017/taskdb
 JWT_SECRET=replace_with_strong_secret
 JWT_EXPIRES_IN=1d
-PORT=3001
+PORT=5000
 ```
 
 Create frontend .env at frontend/.env (optional):
 
 ```
-VITE_API_BASE_URL=http://localhost:3001/api
+VITE_API_BASE_URL=http://localhost:5000/api
 ```
 
 ## Scripts
 ### Backend
 - `npm run dev` — start API with nodemon
 - `npm start` — start API
-- `npm run seed` — seed sample data (if implemented)
+- `npm run seed` — seed sample data (if implemented, see backend/src/seed.js)
 
 ### Frontend
 - `npm run dev` — start client
@@ -144,8 +144,10 @@ Base URL: /api
 - Admin-only operations are enforced server-side.
 
 ## Troubleshooting
-- If the frontend cannot reach the API, confirm `VITE_API_BASE_URL` and that the backend is running on port 3001.
+- If the frontend cannot reach the API, confirm `VITE_API_BASE_URL` and that the backend is running on port 5000.
 - If MongoDB fails to connect, verify `MONGO_URI`.
+- If you see CORS errors, make sure the backend's allowed origins include your frontend dev port (see backend/src/app.js).
+- If you get 404s, check that the API base URL matches the backend port and path.
 
 ## Repository
 Update this with your GitHub URL:
@@ -153,3 +155,5 @@ Update this with your GitHub URL:
 
 ## License
 MIT
+
+# Task-Manager-App
